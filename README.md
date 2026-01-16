@@ -1,13 +1,14 @@
-Albumart.Digital Server
-=======================
+# Albumart.Digital Server
 
 The [Albumart.digital](https://albumart.digital) server is an HTTP server
 serving the website and API for [Albumart.Digital](https://albumart.digital).
 The frontend assets live in `frontend/` and the page is rendered server-side
 from `frontend/index.html`.
 
-Building
---------
+The code was originally written in March of 2022, then uploaded here once I
+realized I didn't have it up already.
+
+## Building
 
 The server has no dependencies, and can be built by running
 
@@ -17,14 +18,14 @@ go build
 
 in this directory.
 
-Configuration
--------------
+## Configuration
 
 This server is configured using environment variables, or optionally a `.env`
 file containing definitions for environment variables. See `.env.example` for
 a sample of what can be configured in this way.
 
 Key settings:
+
 - `PORT`: HTTP listen port.
 - `ALLOWED_ORIGINS`: Comma-separated list of allowed origins for `/api`.
 - `CACHE_TTL_SECONDS`: Search cache TTL in seconds (default: 300).
@@ -35,8 +36,7 @@ Key settings:
 
 Rate limiting is not handled by the app; configure it in your reverse proxy (Caddy/NGINX/Cloudflare, etc.).
 
-License
--------
+## License
 
 The code is licensed as 0BSD, meaning everything in this repo can be used for
 any purpose without needing to give credit. See `LICENSE` for more information.
