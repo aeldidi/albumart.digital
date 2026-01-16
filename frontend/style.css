@@ -5,6 +5,7 @@ body {
     text-transform: uppercase;
     letter-spacing: 2px;
     font-weight: normal;
+    background-color: var(--canvas-color);
 }
 
 h1 {
@@ -29,19 +30,29 @@ html {
 }
 
 .background {
-    background-image: url("/lines.svg");
-    background-repeat: no-repeat;
-    z-index: -100;
-    background-position: center;
-    background-size: 200%;
     position: fixed;
-    height: 100vh;
-    width: 100vw;
-    max-width: 100%;
-    top: 0;
-    left: 0;
-    margin: 0;
-    padding: 0;
+    inset: 0;
+    z-index: -100;
+    pointer-events: none;
+    overflow: hidden;
+    background-image:
+        radial-gradient(90% 70% at 12% -12%, var(--bg-glow-1), transparent 65%),
+        radial-gradient(70% 55% at 88% -20%, var(--bg-glow-2), transparent 60%),
+        linear-gradient(180deg, var(--canvas-color) 0%, var(--canvas-color-2) 55%, var(--canvas-color) 100%);
+    background-repeat: no-repeat;
+    background-size: 130% 130%, 120% 120%, cover;
+    background-position: top left, top right, center;
+}
+
+.background::after {
+    content: "";
+    position: absolute;
+    inset: -10%;
+    background-image: url("/lines.svg");
+    background-repeat: repeat;
+    background-size: var(--bg-lines-size);
+    opacity: var(--bg-lines-opacity);
+    filter: var(--bg-lines-filter);
 }
 
 main {
@@ -167,6 +178,13 @@ input {
     --bg-color: #fff;
     --box-shadow: 3px 1px 0px 2px, 0px -1px 0px 2px rgba(0, 0, 0, 0.62);
     --box-shadow-border: 2px solid var(--fg-color);
+    --canvas-color: #f7f6f1;
+    --canvas-color-2: #ffffff;
+    --bg-glow-1: rgba(0, 0, 0, 0.05);
+    --bg-glow-2: rgba(0, 0, 0, 0.03);
+    --bg-lines-opacity: 0.07;
+    --bg-lines-size: 160%;
+    --bg-lines-filter: blur(0.3px);
 }
 
 
@@ -178,6 +196,13 @@ input {
         --bg-color: #000;
         --box-shadow: 3px 1px 0px 2px, 0px -1px 0px 2px rgba(255, 255, 255, 0.38);
         --box-shadow-border: 2px solid var(--fg-color);
+        --canvas-color: #0b0b0b;
+        --canvas-color-2: #131313;
+        --bg-glow-1: rgba(255, 255, 255, 0.08);
+        --bg-glow-2: rgba(255, 255, 255, 0.04);
+        --bg-lines-opacity: 0.06;
+        --bg-lines-size: 160%;
+        --bg-lines-filter: invert(1) blur(0.3px);
     }
 }
 
@@ -210,7 +235,7 @@ input {
     width: 6px;
     height: 18px;
     border-radius: 20%;
-    background: #fff;
+    background: #000;
 }
 
 .lds-spinner div:nth-child(1) {
