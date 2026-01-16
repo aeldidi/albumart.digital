@@ -1,0 +1,5 @@
+.env
+.env.*
+*.p8
+.git
+.gitignore

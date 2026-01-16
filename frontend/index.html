@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta name="theme-color" content="#fff"
+        media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#000"
+        media="(prefers-color-scheme: dark)">
+    <title>Albumart.Digital</title>
+    <link rel="stylesheet" href="/style.css">
+    <script>
+        let result = null
+        // We cancel the fetch each time they continue typing.
+        let cancel_signal = new AbortController()
+        let debounce_timer = null
+        const debounce_delay_ms = 300
+
+        document.addEventListener("DOMContentLoaded", function () {
+            result = document.getElementById('search-result')
+        })
+
+        function input_oninput(str) {
+            str = str.trim()
+            clearTimeout(debounce_timer)
+            cancel_signal.abort()
+
+            if (str === '') {
+                result.innerHTML = ''
+                return
+            }
+
+            debounce_timer = setTimeout(async () => {
+                let response = await api_get(str)
+
+                switch (response["status"]) {
+                    case 'ok':
+                    case 'error':
+                        result.innerHTML = response["html"]
+                        break
+                    default: break
+                }
+            }, debounce_delay_ms)
+        }
+
+        async function api_get(query) {
+            result.innerHTML = '<div class="lds-spinner">' +
+                        '<div></div>'.repeat(12) + '</div>'
+            cancel_signal.abort()
+
+            cancel_signal = new AbortController()
+            let resp = ''
+            let body = ''
+            let timeout = setTimeout(cancel_signal.abort, 5000)
+            try {
+                resp = await fetch('/api?' +
+                    new URLSearchParams({
+                        q: query,
+                    }), {
+                    method: 'get',
+                    signal: cancel_signal.signal,
+                })
+                clearTimeout(timeout)
+
+                body = await resp.text()
+
+                if (!resp.ok) {
+                    return {
+                        status: 'error',
+                        html: body,
+                    }
+                }
+            } catch (_) {
+                clearTimeout(timeout)
+                return {
+                    status: 'empty',
+                }
+            }
+            spinner_showing = false
+            return {
+                status: 'ok',
+                html: body,
+            }
+        }
+    </script>
+</head>
+
+<body>
+    <header>
+        <div>
+            <h1>ALBUMART.DIGITAL</h1>
+            <p>Made by Ayman El Didi.</p>
+        </div>
+        <input type="text" id="search-box" class="box"
+            placeholder="Search for an album..."
+            aria-placeholder="Search for an album..."
+            aria-label="Search for an album..."
+            oninput="input_oninput(this.value)" />
+    </header>
+    <main>
+        <div id="search-result">
+        </div>
+        <div class="background"></div>
+    </main>
+    <footer>
+    </footer>
+</body>
+
+</html>
